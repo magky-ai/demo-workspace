@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "managedBy": "magickmonkey",
+  "directories": {
+    "scripts": "scripts/",
+    "skills": "skills/",
+    "config": "config/"
+  },
+  "createdAt": "2026-12-30T17:30:09.877Z"
+}

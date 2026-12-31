@@ -30,22 +30,30 @@ if (savedRate !== 1) {
 }
 
 for (const preset of [1, 1.25, 1.5, 2]) {
-  GME_registerMenuCommand(`Video Speed: ${preset}x`, () => {
-    applySpeed(preset)
+  GME_registerMenuCommand({
+    id: `video-speed-${preset}`,
+    text: `Video Speed: ${preset}x`,
+    action: () => {
+      applySpeed(preset)
+    },
   })
 }
 
-GME_registerMenuCommand('Toggle Picture-in-Picture', () => {
-  const video = getPrimaryVideo()
-  if (!video) return
-  if (document.pictureInPictureElement) {
-    void document.exitPictureInPicture()
-  } else if (typeof video.requestPictureInPicture === 'function') {
-    void video.requestPictureInPicture()
-  }
+GME_registerMenuCommand({
+  id: 'toggle-pip',
+  text: 'Toggle Picture-in-Picture',
+  action: () => {
+    const video = getPrimaryVideo()
+    if (!video) return
+    if (document.pictureInPictureElement) {
+      void document.exitPictureInPicture()
+    } else if (typeof video.requestPictureInPicture === 'function') {
+      void video.requestPictureInPicture()
+    }
+  },
 })
 
-GME_registerWebMcpTool({
+void GME_registerWebMcpTool({
   name: 'set_video_playback',
   description: 'Adjust HTML5 video playback speed (0.5x to 3.0x) or toggle Picture-in-Picture mode.',
   inputSchema: {

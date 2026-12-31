@@ -60,7 +60,7 @@ function enhanceTables(): number {
   const tables = Array.from(document.querySelectorAll<HTMLTableElement>('table'))
   for (const table of tables) {
     if (table.hasAttribute(ENHANCED_ATTR)) continue
-    const bodyRows = Array.from(table.querySelectorAll('tbody tr'))
+    const bodyRows = Array.from(table.querySelectorAll<HTMLTableRowElement>('tbody tr'))
     if (bodyRows.length < 3) continue
     table.setAttribute(ENHANCED_ATTR, '1')
 
@@ -102,10 +102,10 @@ function enhanceTables(): number {
 
 enhanceTables()
 
-GME_registerWebMcpTool({
+void GME_registerWebMcpTool({
   name: 'export_page_tables',
   description: 'Return CSV snapshots of visible data tables on the current page at zero token cost.',
-  readOnlyHint: true,
+  annotations: { readOnlyHint: true },
   inputSchema: { type: 'object', properties: {} },
   execute: async () => {
     const tables = Array.from(document.querySelectorAll<HTMLTableElement>('table')).filter((t) => t.querySelectorAll('tr').length >= 2)

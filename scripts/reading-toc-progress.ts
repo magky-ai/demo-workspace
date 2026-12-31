@@ -101,11 +101,15 @@ function toggleOutline(force?: boolean): boolean {
   return nextOpen
 }
 
-GME_registerMenuCommand('Toggle Article Outline', () => {
-  toggleOutline()
+GME_registerMenuCommand({
+  id: 'toggle-article-outline',
+  text: 'Toggle Article Outline',
+  action: () => {
+    toggleOutline()
+  },
 })
 
-GME_registerWebMcpTool({
+void GME_registerWebMcpTool({
   name: 'toggle_article_outline',
   description: 'Show or hide the floating H1-H3 quick-jump article outline widget.',
   inputSchema: {
